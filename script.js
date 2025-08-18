@@ -46,7 +46,7 @@ blurBG.addEventListener('click', e => {
     if (quantityPicker.style.display == 'flex') {
         blurBG.style.display = 'none';
         quantityPicker.style.display = 'none';
-    } else if(WPMModal.style.display == 'flex'){
+    } else if (WPMModal.style.display == 'flex') {
         blurBG.style.display = 'none';
         WPMModal.style.display = 'none';
     }
@@ -74,6 +74,7 @@ const container = document.querySelector('.container');
 container.focus();
 restartBtn.addEventListener('click', e => {
     newTest();
+    container.focus();
 })
 restartBtn.addEventListener('keydown', e => {
     if (e.key == 'Enter') {
@@ -84,6 +85,12 @@ restartBtn.addEventListener('keydown', e => {
 document.querySelector('.close').addEventListener('click', e => {
     blurBG.style.display = 'none';
     document.querySelector('.WPM').style.display = 'none';
+})
+document.querySelector('.close').addEventListener('keydown', e => {
+    if (e.key == 'Enter') {
+        blurBG.style.display = 'none';
+        document.querySelector('.WPM').style.display = 'none';
+    }
 })
 function showWPM() {
     document.querySelector('.WPM').style.display = 'flex';
@@ -212,11 +219,18 @@ document.addEventListener('keydown', event => {
         } catch (error) {
             caret.style.left = `${parseFloat(letters[currentLetter - 1].getBoundingClientRect().left) + parseFloat(letters[currentLetter - 1].getBoundingClientRect().width)}px`;
         }
-        if (currentLetter == letters.length && selectedMode == 'Word') {
-            stopWordTimer();
-            WPMCalc(time = totalWordsTime);
-            showWPM();
-            newTest();
+        if (currentLetter == letters.length) {
+            if (selectedMode == 'Word') {
+                stopWordTimer();
+                WPMCalc(time = totalWordsTime);
+                showWPM();
+                newTest();
+            } else if (selectedMode == 'Time') {
+                clearInterval(timerId);
+                WPMCalc(time = selectedQuantity);
+                showWPM();
+                newTest();
+            }
         }
 
 

@@ -43,6 +43,10 @@ body {
     font-size: 20px;
     color:rgb(93, 219, 179);
     left:93%;
-    top:3%;
+    top:5%;
     cursor: pointer;
+    height:16px;
+}
+.close:focus{
+    border-radius: 15px;
 }
